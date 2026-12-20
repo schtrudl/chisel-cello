@@ -3,9 +3,7 @@
 package and
 
 import chisel3._
-import cello.Cello
-// _root_ disambiguates from package chisel3.util.circt if user imports chisel3.util._
-import _root_.circt.stage.ChiselStage
+import chiselcello.ChiselCello
 
 class AND extends Module {
   val io = IO(new Bundle {
@@ -20,16 +18,9 @@ class AND extends Module {
 /** Generate SystemVerilog sources and save it in file AND.sv
   */
 object AND extends App {
-  ChiselStage.emitSystemVerilogFile(
+  ChiselCello.run(
     new AND,
-    firtoolOpts = Array(
-      "-disable-all-randomization",
-      "-strip-debug-info",
-      "-default-layer-specialization=enable"
-    )
-  )
-  Cello.run(
-    inputNetlist = "AND.sv",
+    outputDir = "output",
     userConstraintsFile = "files/Eco1C1G1T1.UCF.json",
     inputSensorFile = "files/Eco1C1G1T1.input.json",
     outputDeviceFile = "files/Eco1C1G1T1.output.json"

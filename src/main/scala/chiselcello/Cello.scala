@@ -1,9 +1,9 @@
-package cello
+package chiselcello
 
 import org.cellocad.v2.DNACompiler.runtime.Main
 
 object Cello {
-  def run(
+  def main(
       inputNetlist: String,
       userConstraintsFile: String,
       inputSensorFile: String,
