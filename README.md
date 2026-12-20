@@ -1,5 +1,11 @@
-# chisel-cello
+# Chisel Cello
 
-extract cello:
+Chisel Cello is a Scala library that integrates Chisel with the Cello DNA compiler.
 
-`docker create --name cello-temp cidarlab/cello-dnacompiler:latest && docker cp cello-temp:/root/app.jar ./cello2.jar`
+The simplified pipeline looks like this:
+
+```console
+Chisel (Scala library) --Chisel/FIRTOOL--> SystemVerilog --cello--> DNA design (SBOL, ...)
+```
+
+but the reality is much more complex: ...
