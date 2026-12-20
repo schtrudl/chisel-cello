@@ -25,7 +25,7 @@ object ChiselCello {
                 "-default-layer-specialization=enable"
             )
         )
-        Cello.main(
+        Cello.generate(
             inputNetlist = s"$outputDir/${topName.getOrElse(
                 throw new IllegalStateException("Chisel did not report the generated module name")
             )}.sv",
