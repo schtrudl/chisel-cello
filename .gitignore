@@ -1,2 +1,8 @@
 output
 lib
+target
+.bloop
+.bsp
+.metals
+.vscode
+project

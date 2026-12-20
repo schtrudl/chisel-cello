@@ -2,11 +2,7 @@ help:
     just --list
 
 bootstrap:
-    mkdir -p lib
-    curl -fsSL https://repo.maven.apache.org/maven2/org/mvel/mvel2/2.6.0.Final/mvel2-2.6.0.Final.jar -o lib/mvel2-2.6.0.Final.jar
-    docker create --name cello-temp cidarlab/cello-dnacompiler:latest
-    docker cp cello-temp:/root/app.jar lib/cello2.jar
-    docker rm cello-temp
+    python3 bootstrap-cello.py
 
 test-cello:
     java --add-opens java.base/java.lang=ALL-UNNAMED \
