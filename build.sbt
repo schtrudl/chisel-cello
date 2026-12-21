@@ -4,6 +4,10 @@ ThisBuild / organization := "com.github.schtrudl"
 
 val chiselVersion = "7.17.0"
 val scalatestVersion = "3.2.19"
+val ibiosimHome = file(
+  sys.env.getOrElse("IBIOSIM_HOME", "target/ibiosim-linux64")
+)
+val ibiosimJar = ibiosimHome / "bin" / "iBioSim.jar"
 
 def scalaRuntimeFirst(classpath: Seq[Attributed[File]]): Seq[Attributed[File]] =
   classpath.sortBy { entry =>
@@ -23,10 +27,10 @@ lazy val root = (project in file("."))
     ),
     Compile / unmanagedJars := (Compile / unmanagedJars).value.filterNot(
       entry => Set("cello2.jar", "mvel2-2.6.0.Final.jar").contains(entry.data.getName)
-    ),
+    ) :+ Attributed.blank(ibiosimJar),
     Runtime / unmanagedJars := (Runtime / unmanagedJars).value.filterNot(
       entry => Set("cello2.jar", "mvel2-2.6.0.Final.jar").contains(entry.data.getName)
-    ),
+    ) :+ Attributed.blank(ibiosimJar),
     resolvers += Resolver.mavenLocal,
     dependencyOverrides += "org.mvel" % "mvel2" % "2.2.8.Final-java21",
     libraryDependencies ++= Seq(

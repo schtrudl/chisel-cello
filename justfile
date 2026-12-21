@@ -3,6 +3,7 @@ help:
 
 bootstrap:
     python3 bootstrap-cello.py
+    python3 bootstrap-ibiosim.py
 
 test-cello:
     java --add-opens java.base/java.lang=ALL-UNNAMED \
