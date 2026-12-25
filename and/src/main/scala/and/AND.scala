@@ -5,7 +5,7 @@ package and
 import chisel3._
 import chiselcello.ChiselCello
 
-class AND extends Module {
+class AND extends RawModule {
   val io = IO(new Bundle {
     val a = Input(Bool())
     val b = Input(Bool())

@@ -2,7 +2,7 @@ package chiselcello
 
 object ChiselCello {
   def run(
-      gen: => chisel3.Module,
+      gen: => chisel3.RawModule,
       outputDir: String = "output",
       userConstraintsFile: String = "files/Eco1C1G1T1.UCF.json",
       inputSensorFile: String = "files/Eco1C1G1T1.input.json",
@@ -10,7 +10,7 @@ object ChiselCello {
   ): Unit = {
     import _root_.circt.stage.ChiselStage
     var topName: Option[String] = None
-    def makeModule: chisel3.Module = {
+    def makeModule: chisel3.RawModule = {
       val module = gen
       topName = Some(module.name)
       module
