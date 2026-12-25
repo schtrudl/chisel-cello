@@ -19,3 +19,9 @@ test-cello:
         -outputDeviceFile files/Eco1C1G1T1.output.json \
         -pythonEnv python \
         -outputDir output
+
+run project:
+    sbt '{{ project }}/run'
+
+test project:
+    sbt '{{ project }}/test'

@@ -1,26 +1,26 @@
 // See README.md for license details.
 
-package and
+package or
 
 import chisel3._
 import chiselcello.ChiselCello
 
-class AND extends Module {
+class OR extends Module {
   val io = IO(new Bundle {
     val a = Input(Bool())
     val b = Input(Bool())
     val out = Output(Bool())
   })
 
-  io.out := io.a & io.b
+  io.out := io.a | io.b
 }
 
-/** Generate SystemVerilog sources and save it in file AND.sv
+/** Generate SystemVerilog sources and save it in file OR.sv
   */
-object AND extends App {
+object OR extends App {
   ChiselCello.run(
-    new AND,
-    outputDir = "output",
+    new OR,
+    outputDir = "or/output",
     userConstraintsFile = "files/Eco1C1G1T1.UCF.json",
     inputSensorFile = "files/Eco1C1G1T1.input.json",
     outputDeviceFile = "files/Eco1C1G1T1.output.json"

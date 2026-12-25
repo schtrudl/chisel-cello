@@ -24,41 +24,65 @@ def scalaRuntimeFirst(
     if (name.startsWith("scala-library-") || name.startsWith("scala-reflect-")) 0 else 1
   }
 
-lazy val root = (project in file("."))
+lazy val sharedSettings = Seq(
+  Compile / dependencyClasspath := scalaRuntimeFirst((Compile / dependencyClasspath).value),
+  Runtime / dependencyClasspath := scalaRuntimeFirst((Runtime / dependencyClasspath).value),
+  Compile / run / fork := true,
+  Compile / run / javaOptions ++= Seq(
+    "--add-opens=java.base/java.lang=ALL-UNNAMED",
+    "--add-opens=java.base/java.util=ALL-UNNAMED"
+  ),
+  Compile / run / baseDirectory := (LocalRootProject / baseDirectory).value,
+  resolvers += Resolver.mavenLocal,
+  excludeDependencies ++= Seq(
+    ExclusionRule("org.slf4j", "slf4j-simple"),
+    ExclusionRule("org.slf4j", "slf4j-log4j12")
+  ),
+  dependencyOverrides += "org.mvel" % "mvel2" % "2.2.8.Final-java21",
+  scalacOptions ++= Seq(
+    "-language:reflectiveCalls",
+    "-deprecation",
+    "-feature",
+    "-Xcheckinit",
+    "-Ymacro-annotations"
+  ),
+  addCompilerPlugin(
+    ("org.chipsalliance" % "chisel-plugin" % chiselVersion).cross(CrossVersion.full)
+  )
+)
+
+lazy val chiselcello = (project in file("chiselcello"))
   .settings(
-    name := "chisel-cello",
-    Compile / dependencyClasspath := scalaRuntimeFirst((Compile / dependencyClasspath).value),
-    Runtime / dependencyClasspath := scalaRuntimeFirst((Runtime / dependencyClasspath).value),
-    Compile / run / fork := true,
-    Compile / run / javaOptions ++= Seq(
-      "--add-opens=java.base/java.lang=ALL-UNNAMED",
-      "--add-opens=java.base/java.util=ALL-UNNAMED"
-    ),
+    sharedSettings,
+    name := "chiselcello",
     Compile / unmanagedJars := (Compile / unmanagedJars).value.filterNot(
       entry => Set("cello2.jar", "mvel2-2.6.0.Final.jar").contains(entry.data.name)
     ) :+ ibiosimJarClasspathEntry,
     Runtime / unmanagedJars := (Runtime / unmanagedJars).value.filterNot(
       entry => Set("cello2.jar", "mvel2-2.6.0.Final.jar").contains(entry.data.name)
     ) :+ ibiosimJarClasspathEntry,
-    resolvers += Resolver.mavenLocal,
-    excludeDependencies ++= Seq(
-      ExclusionRule("org.slf4j", "slf4j-simple"),
-      ExclusionRule("org.slf4j", "slf4j-log4j12")
-    ),
-    dependencyOverrides += "org.mvel" % "mvel2" % "2.2.8.Final-java21",
     libraryDependencies ++= Seq(
       "org.chipsalliance" %% "chisel" % chiselVersion,
       "org.cellocad.v2" % "cello-dnacompiler" % "2.0.1-SNAPSHOT",
-      "org.scalatest" %% "scalatest" % scalatestVersion % "test"
-    ),
-    scalacOptions ++= Seq(
-      "-language:reflectiveCalls",
-      "-deprecation",
-      "-feature",
-      "-Xcheckinit",
-      "-Ymacro-annotations"
-    ),
-    addCompilerPlugin(
-      ("org.chipsalliance" % "chisel-plugin" % chiselVersion).cross(CrossVersion.full)
     )
   )
+
+lazy val and = (project in file("and"))
+  .dependsOn(chiselcello)
+  .settings(
+    sharedSettings,
+    name := "and",
+    libraryDependencies += "org.scalatest" %% "scalatest" % scalatestVersion % "test"
+  )
+
+lazy val or = (project in file("or"))
+  .dependsOn(chiselcello)
+  .settings(
+    sharedSettings,
+    name := "or",
+    libraryDependencies += "org.scalatest" %% "scalatest" % scalatestVersion % "test"
+  )
+
+lazy val root = (project in file("."))
+  .aggregate(chiselcello, and, or)
+  .settings(name := "chisel-cello")
