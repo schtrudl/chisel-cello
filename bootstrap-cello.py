@@ -200,15 +200,22 @@ def patch_sources() -> None:
         "<url>http://www.biojava.org/download/maven/</url>",
         "<url>https://www.biojava.org/download/maven/</url>",
     )
-    replace(
-        eugene_pom,
-        "</repositories>",
-        f"""<repository>
+    local_repository = f"""<repository>
+\t\t\t<id>cello-local</id>
+\t\t\t<url>file://{BUILD / 'cello/cello/cello-placing/lib'}</url>
+\t\t</repository>"""
+    previous_local_repository = f"""<repository>
 \t\t\t<id>cello-local</id>
 \t\t\t<url>file://{BUILD / 'cello/cello-placing/lib'}</url>
-\t\t</repository>
-\t</repositories>""",
-    )
+\t\t</repository>"""
+    if previous_local_repository in eugene_pom.read_text():
+        replace(eugene_pom, previous_local_repository, local_repository)
+    elif local_repository not in eugene_pom.read_text():
+        replace(
+            eugene_pom,
+            "</repositories>",
+            f"{local_repository}\n\t</repositories>",
+        )
     for dependency in ("drools-core", "drools-templates", "knowledge-api"):
         replace(
             eugene_pom,

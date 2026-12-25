@@ -5,6 +5,9 @@ bootstrap:
     python3 bootstrap-cello.py
     python3 bootstrap-ibiosim.py
 
+bootstrap-apt:
+    sudo apt install -y default-jdk maven yosys yosys-dev verilator sbt bison flex swig libxml2-dev python-is-python3 autoconf
+
 test-cello:
     java --add-opens java.base/java.lang=ALL-UNNAMED \
         --add-opens java.base/java.util=ALL-UNNAMED \

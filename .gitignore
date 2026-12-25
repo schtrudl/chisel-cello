@@ -5,5 +5,6 @@ target
 .bsp
 .metals
 .vscode
-project
+project/target
 build
+__pycache__
