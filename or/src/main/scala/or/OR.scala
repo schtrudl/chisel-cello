@@ -20,9 +20,6 @@ class OR extends RawModule {
 object OR extends App {
   ChiselCello.run(
     new OR,
-    outputDir = "or/output",
-    userConstraintsFile = "files/Eco1C1G1T1.UCF.json",
-    inputSensorFile = "files/Eco1C1G1T1.input.json",
-    outputDeviceFile = "files/Eco1C1G1T1.output.json"
+    outputDir = "or/output"
   )
 }

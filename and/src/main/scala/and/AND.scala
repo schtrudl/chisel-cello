@@ -20,9 +20,6 @@ class AND extends RawModule {
 object AND extends App {
   ChiselCello.run(
     new AND,
-    outputDir = "and/output",
-    userConstraintsFile = "files/Eco1C1G1T1.UCF.json",
-    inputSensorFile = "files/Eco1C1G1T1.input.json",
-    outputDeviceFile = "files/Eco1C1G1T1.output.json"
+    outputDir = "and/output"
   )
 }

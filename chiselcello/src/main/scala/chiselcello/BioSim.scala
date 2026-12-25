@@ -12,12 +12,12 @@ import scala.jdk.CollectionConverters._
 
 object BioSim {
   def verilogToSBOL(
-      verilogFiles: Seq[Path],
-      outputDir: Path,
+      verilog: String,
+      outputDir: String,
       flat: Boolean = false
   ): Seq[Path] = {
-    val modules = parseModules(verilogFiles)
-    val output = prepareOutputDirectory(outputDir)
+    val modules = parseModules(Seq(Path.of(verilog)))
+    val output = prepareOutputDirectory(Path.of(outputDir))
     val converter = new VerilogToSBOL(flat)
 
     modules.map { module =>
@@ -29,14 +29,17 @@ object BioSim {
     }.distinct
   }
 
-  def verilogToSBML(verilogFiles: Seq[Path], outputDir: Path): Seq[Path] = {
-    val modules = parseModules(verilogFiles)
-    val modulesById = modules.map(module => module.getModuleId -> module).toMap.asJava
-    val output = prepareOutputDirectory(outputDir)
+  def verilogToSBML(verilog: String, outputDir: String): Seq[Path] = {
+    val modules = parseModules(Seq(Path.of(verilog)))
+    val modulesById =
+      modules.map(module => module.getModuleId -> module).toMap.asJava
+    val output = prepareOutputDirectory(Path.of(outputDir))
 
     modules.map { module =>
       val document =
-        new VerilogToSBML(modulesById).convertVerilogToSBML(module).getSBMLDocument
+        new VerilogToSBML(modulesById)
+          .convertVerilogToSBML(module)
+          .getSBMLDocument
       val outputFile = output.resolve(s"${module.getModuleId}.xml")
       SBMLWriter.write(document, outputFile.toFile, ' ', 2.toShort)
       verifyOutput(outputFile, "SBML")
@@ -49,7 +52,10 @@ object BioSim {
 
     val inputs = verilogFiles.map(_.toAbsolutePath.normalize())
     inputs.foreach { input =>
-      require(Files.isRegularFile(input), s"Verilog file does not exist: $input")
+      require(
+        Files.isRegularFile(input),
+        s"Verilog file does not exist: $input"
+      )
     }
 
     val parser = new VerilogParser()
@@ -64,7 +70,9 @@ object BioSim {
 
   private def verifyOutput(outputFile: Path, format: String): Unit = {
     if (!Files.isRegularFile(outputFile)) {
-      throw new IllegalStateException(s"iBioSim did not produce $format XML: $outputFile")
+      throw new IllegalStateException(
+        s"iBioSim did not produce $format XML: $outputFile"
+      )
     }
   }
 }
