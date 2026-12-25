@@ -6,7 +6,7 @@ bootstrap:
     python3 bootstrap-ibiosim.py
 
 bootstrap-apt:
-    sudo apt install -y default-jdk maven yosys yosys-dev verilator sbt bison flex swig libxml2-dev python-is-python3 autoconf
+    sudo apt install -y default-jdk maven yosys yosys-dev verilator sbt bison flex swig libxml2-dev python-is-python3 python3 python3-numpy python3-matplotlib autoconf
 
 test-cello:
     java --add-opens java.base/java.lang=ALL-UNNAMED \
