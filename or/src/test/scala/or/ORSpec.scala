@@ -9,7 +9,7 @@ import org.scalatest.freespec.AnyFreeSpec
 class ORSpec extends AnyFreeSpec with ChiselSim {
 
   "Or should calculate proper bitwise or" in {
-    simulate(new OR) { dut =>
+    simulateRaw(new OR) { dut =>
       for (a <- Seq(false, true); b <- Seq(false, true)) {
         dut.io.a.poke(a.B)
         dut.io.b.poke(b.B)
