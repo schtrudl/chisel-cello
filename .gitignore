@@ -3,6 +3,7 @@
 .metals
 .vscode
 target/
+cello1/
 metals.sbt
 output/
 build
