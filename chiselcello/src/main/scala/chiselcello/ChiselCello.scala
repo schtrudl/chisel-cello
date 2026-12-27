@@ -3,12 +3,17 @@ package chiselcello
 object ChiselCello {
   private def chisel(gen: => chisel3.RawModule, outputDir: String): String = {
     import _root_.circt.stage.ChiselStage
+    import java.io.File
+    import scala.reflect.io.Directory
     var topName: Option[String] = None
     def makeModule: chisel3.RawModule = {
       val module = gen
       topName = Some(module.name)
       module
     }
+
+    val directory = new Directory(new File(outputDir))
+    directory.deleteRecursively()
 
     ChiselStage.emitSystemVerilogFile(
       makeModule,
