@@ -18,7 +18,7 @@ class AND extends RawModule {
 /** Generate SystemVerilog sources and save it in file AND.sv
   */
 object AND extends App {
-  ChiselCello.run(
+  ChiselCello.run1(
     new AND,
     outputDir = "and/output"
   )
