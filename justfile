@@ -23,5 +23,8 @@ cello in:
 run project:
     sbt '{{ project }}/run'
 
+dbg project:
+    sbt --debug -Dchiselcello.debug=true '{{ project }}/run'
+
 test project:
     sbt '{{ project }}/test'

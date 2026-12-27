@@ -30,8 +30,14 @@ lazy val sharedSettings = Seq(
   Compile / run / fork := true,
   Compile / run / javaOptions ++= Seq(
     "--add-opens=java.base/java.lang=ALL-UNNAMED",
-    "--add-opens=java.base/java.util=ALL-UNNAMED"
+    "--add-opens=java.base/java.util=ALL-UNNAMED",
+    "-Dlog4j.configurationFile=chiselcello-log4j2.xml"
   ),
+  Compile / run / javaOptions ++= {
+    if (sys.props.get("chiselcello.debug").contains("true"))
+      Seq("-Dchiselcello.consoleLevel=INFO")
+    else Seq.empty
+  },
   Compile / run / baseDirectory := (LocalRootProject / baseDirectory).value,
   resolvers += Resolver.mavenLocal,
   excludeDependencies ++= Seq(
