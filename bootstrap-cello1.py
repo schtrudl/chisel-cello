@@ -108,7 +108,7 @@ def main() -> None:
     patch_sources()
     install_local_jars()
     print("Building patched Cello v1...", flush=True)
-    run("mvn", "-q", "-DskipTests=true", "package", cwd=CHECKOUT)
+    run("mvn", "-q", "-DskipTests=true", "install", cwd=CHECKOUT)
     print(f"Cello v1 is ready in {CHECKOUT}", flush=True)
 
 

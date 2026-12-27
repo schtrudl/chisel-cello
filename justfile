@@ -3,6 +3,7 @@ help:
 
 bootstrap:
     python3 bootstrap-cello.py
+    python3 bootstrap-cello1.py
     python3 bootstrap-ibiosim.py
 
 bootstrap-apt:
@@ -10,7 +11,7 @@ bootstrap-apt:
 
 test-cello1:
     python3 bootstrap-cello1.py
-    cd cello1 && mvn -q -DskipTests=true -PCelloMain -Dexec.args="-verilog demo/demo_verilog.v -eugene false -plasmid false -nA 1 -output_directory ../output/cello1/" test
+    sbt "chiselcello/runMain chiselcello.Cello1 cello1/demo/demo_verilog.v -eugene false -plasmid false -nA 1"
 
 test-cello:
     java --add-opens java.base/java.lang=ALL-UNNAMED \

@@ -43,6 +43,24 @@ object ChiselCello {
     )
   }
 
+  def run1(
+      gen: => chisel3.RawModule,
+      outputDir: String = "output",
+      userConstraintsFile: String = "files/Eco1C1G1T1.UCF.json",
+      inputSensorFile: String = "files/Eco1C1G1T1.input.json",
+      outputDeviceFile: String = "files/Eco1C1G1T1.output.json"
+  ): Unit = {
+    val verilogFile = chisel(gen, outputDir);
+
+    Cello1.generate(
+      inputNetlist = verilogFile,
+      userConstraintsFile = userConstraintsFile,
+      inputPromotersFile = inputSensorFile,
+      outputGenesFile = outputDeviceFile,
+      outputDir = outputDir
+    )
+  }
+
   def run2(
       gen: => chisel3.RawModule,
       outputDir: String = "output"

@@ -15,7 +15,6 @@ val ibiosimJarClasspathEntry = Attributed.blank(
     ibiosimJar.length()
   )
 )
-
 def scalaRuntimeFirst(
     classpath: Seq[Attributed[xsbti.HashedVirtualFileRef]]
 ): Seq[Attributed[xsbti.HashedVirtualFileRef]] =
@@ -64,6 +63,7 @@ lazy val chiselcello = (project in file("chiselcello"))
     libraryDependencies ++= Seq(
       "org.chipsalliance" %% "chisel" % chiselVersion,
       "org.cellocad.v2" % "cello-dnacompiler" % "2.0.1-SNAPSHOT",
+      "org" % "cellocad" % "1.0-SNAPSHOT",
     )
   )
 
