@@ -3,6 +3,7 @@
 .metals
 .vscode
 target/
+metals.sbt
 output/
 build
 __pycache__
