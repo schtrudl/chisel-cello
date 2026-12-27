@@ -89,6 +89,14 @@ lazy val or = (project in file("or"))
     libraryDependencies += "org.scalatest" %% "scalatest" % scalatestVersion % "test"
   )
 
+lazy val or3 = (project in file("or3"))
+  .dependsOn(chiselcello)
+  .settings(
+    sharedSettings,
+    name := "or3",
+    libraryDependencies += "org.scalatest" %% "scalatest" % scalatestVersion % "test"
+  )
+
 lazy val root = (project in file("."))
-  .aggregate(chiselcello, and, or)
+  .aggregate(chiselcello, and, or, or3)
   .settings(name := "chisel-cello")
